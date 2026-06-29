@@ -1,0 +1,16 @@
+{
+  "name": "github-profile-readme-doctor",
+  "version": "0.1.0",
+  "description": "Audit GitHub profile README files for project tables, calls to action, contact links, tech stack, badges, broken placeholders, and first-impression quality.",
+  "type": "module",
+  "bin": { "github-profile-readme-doctor": "./bin/github-profile-readme-doctor.js" },
+  "scripts": {
+    "test": "node --test",
+    "check": "node --test && node bin/github-profile-readme-doctor.js examples/good.md --profile strict --fail-on-warning && sh -c 'node bin/github-profile-readme-doctor.js examples/bad.md --fail-on-error >/tmp/profile-readme-bad.txt; test $? -eq 1'"
+  },
+  "keywords": ["github", "profile-readme", "readme", "portfolio", "open-source", "developer-profile", "cli"],
+  "author": "funnyhcat-dotcom",
+  "license": "MIT",
+  "engines": { "node": ">=18" },
+  "files": ["bin", "src", "examples", "docs", "README.md", "LICENSE"]
+}

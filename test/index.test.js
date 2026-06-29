@@ -1,0 +1,10 @@
+import test from 'node:test';
+import assert from 'node:assert/strict';
+import { auditProfileReadme, formatReport } from '../src/index.js';
+import fs from 'node:fs';
+const good=fs.readFileSync('examples/good.md','utf8');
+test('passes complete strict profile README',()=>{const r=auditProfileReadme(good,{profile:'strict',failOnWarning:true}); assert.equal(r.ok,true); assert.equal(r.grade,'A')});
+test('fails missing projects and placeholder links',()=>{const r=auditProfileReadme('# TODO\nComing soon http://localhost:3000'); assert.equal(r.ok,false); assert.match(r.errors.join('\n'),/featured projects/); assert.match(r.errors.join('\n'),/placeholder/) });
+test('warns weak first screen and no commands',()=>{const r=auditProfileReadme('# Alice\nI like stuff\n\n## Projects\n- one'); assert.match(r.warnings.join('\n'),/what you build/); assert.match(r.warnings.join('\n'),/runnable command/) });
+test('strict expects table header',()=>{const r=auditProfileReadme('# Dev tools builder\n\n## Featured Projects\n- [x](https://github.com/a/b) `npx x`\n\nContact https://site.com JavaScript Node CLI currently building',{profile:'strict'}); assert.match(r.warnings.join('\n'),/Project table/) });
+test('formats reports',()=>{const r=auditProfileReadme(good); assert.doesNotThrow(()=>JSON.parse(formatReport(r,'json'))); assert.match(formatReport(r,'markdown'),/GitHub Profile README Doctor Report/) });

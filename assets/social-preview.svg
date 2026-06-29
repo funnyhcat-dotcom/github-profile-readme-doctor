@@ -1,0 +1,10 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1200" height="630" viewBox="0 0 1200 630">
+  <rect width="1200" height="630" fill="#101827"/>
+  <circle cx="1030" cy="125" r="215" fill="#06b6d4" opacity="0.24"/>
+  <circle cx="145" cy="540" r="230" fill="#a855f7" opacity="0.16"/>
+  <text x="42" y="215" fill="#f8fafc" font-family="Arial, sans-serif" font-size="62" font-weight="700">github-profile-readme-doctor</text>
+  <text x="52" y="308" fill="#a5f3fc" font-family="Arial, sans-serif" font-size="34">Make your profile README clickable</text>
+  <text x="52" y="398" fill="#cbd5e1" font-family="Arial, sans-serif" font-size="30">Projects • CTA • contact • tech stack • first impression</text>
+  <rect x="52" y="468" width="605" height="64" rx="18" fill="#06b6d4"/>
+  <text x="82" y="510" fill="#083344" font-family="Arial, sans-serif" font-size="28" font-weight="700">npx github-profile-readme-doctor</text>
+</svg>
